@@ -35,18 +35,10 @@ class AIOBackend {
 	private val logger = LogHelperUtils.from(javaClass)
 
 	/**
-	 * Initializes the Parse backend on object creation.
-	 * Uses a background thread to prevent blocking the UI thread.
-	 */
-	init {
-		executeInBackground(codeBlock = { initParseBackend() })
-	}
-
-	/**
 	 * Initializes the Parse backend with credentials stored in string resources.
 	 * Sets up the current installation with device and app details for tracking.
 	 */
-	private fun initParseBackend() {
+	fun initParseBackend() {
 		try {
 			// Initialize Parse with credentials from resources
 			Parse.initialize(
