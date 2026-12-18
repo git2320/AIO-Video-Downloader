@@ -36,8 +36,8 @@ android {
 	// Android SDK version used to compile the app.
 	compileSdkVersion 36
 
-	// Explicit NDK version to ensure consistent native builds across machines.
-	ndkVersion "28.0.12916984 rc3"
+	// Native libraries come prebuilt from dependencies; no NDK build is needed.
+	// Leaving ndkVersion unset lets AGP use whatever NDK is installed (if any).
 
 	/**
 	 * -----------------------------------------------------------------------
@@ -83,39 +83,37 @@ android {
 	 */
 
 	// Loads signing credentials from an external, non-committed properties file.
+	def keystorePropsFile = rootProject.file("others/release_keystore.properties")
 	def keystoreProps = new Properties()
-
-	// Reads keystore passwords and aliases from disk.
-	file("${rootProject.projectDir}/others/release_keystore.properties").withInputStream {
-		keystoreProps.load(it)
+	if (keystorePropsFile.exists()) {
+		keystorePropsFile.withInputStream { keystoreProps.load(it) }
 	}
 
+	def releaseKeystoreFile = rootProject.file("others/release_signature.jks")
+	def hasReleaseSigning = releaseKeystoreFile.exists() &&
+		keystoreProps["STORE_PASSWORD"] &&
+		keystoreProps["KEY_ALIAS"] &&
+		keystoreProps["KEY_PASSWORD"]
+
 	/**
-	 * Defines keystores used to sign debug and release builds.
-	 * Ensures consistent application identity across installs.
+	 * Defines the release keystore used to sign debug and release builds.
+	 * Debug builds still work without it, using the default debug keystore.
 	 */
 	signingConfigs {
+		if (hasReleaseSigning) {
+			release {
+				// Keystore file used for signing builds.
+				storeFile releaseKeystoreFile
 
-		debug {
-			// Keystore file used for signing debug builds.
-			storeFile rootProject.file("others/release_signature.jks")
+				// Keystore file password.
+				storePassword keystoreProps["STORE_PASSWORD"]
 
-			// Keystore file password.
-			storePassword keystoreProps["STORE_PASSWORD"]
+				// Alias of the signing key.
+				keyAlias keystoreProps["KEY_ALIAS"]
 
-			// Alias of the signing key.
-			keyAlias keystoreProps["KEY_ALIAS"]
-
-			// Password for the signing key.
-			keyPassword keystoreProps["KEY_PASSWORD"]
-		}
-
-		release {
-			// Keystore file used for signing release builds.
-			storeFile rootProject.file("others/release_signature.jks")
-			storePassword keystoreProps["STORE_PASSWORD"]
-			keyAlias keystoreProps["KEY_ALIAS"]
-			keyPassword keystoreProps["KEY_PASSWORD"]
+				// Password for the signing key.
+				keyPassword keystoreProps["KEY_PASSWORD"]
+			}
 		}
 	}
 
@@ -139,6 +137,10 @@ android {
 
 			// Exposes debug flag via BuildConfig.
 			buildConfigField "boolean", "IS_DEBUG_MODE_ON", "true"
+
+			if (hasReleaseSigning) {
+				signingConfig signingConfigs.release
+			}
 		}
 
 		release {
@@ -155,11 +157,12 @@ android {
 
 			// Exposes release flag via BuildConfig.
 			buildConfigField "boolean", "IS_DEBUG_MODE_ON", "false"
+
+			if (hasReleaseSigning) {
+				signingConfig signingConfigs.release
+			}
 		}
 	}
-
-	// Generates full native debug symbols for release builds.
-	buildTypes.release.ndk.debugSymbolLevel = "FULL"
 
 	// Enables generation of the BuildConfig class.
 	buildFeatures {
