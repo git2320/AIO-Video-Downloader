@@ -11,7 +11,7 @@
 	<string name="title_aio_others" translatable="false">AIO Others</string>
 	
 	<string name="text_sample_google_domain" translatable="false">https://www.google.com</string>
-	<string name="text_aio_official_page_url" translatable="false">https://github.com/shibaFoss/AIO-Video-Downloader</string>
+	<string name="text_aio_official_page_url" translatable="false">https://github.com/git2320/AIO-Video-Downloader</string>
 	<string name="text_aio_official_privacy_policy_url" translatable="false">https://github.com/shibaFoss/AIO-Video-Downloader/blob/master/PRIVACY_POLICY.md</string>
 	<string name="text_aio_official_terms_conditions_url" translatable="false">https://github.com/shibaFoss/AIO-Video-Downloader/blob/master/TERMS_CONDITIONS.md</string>
 	<string name="text_https_google_com" translatable="false">https://google.com/</string>

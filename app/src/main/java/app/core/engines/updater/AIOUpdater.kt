@@ -53,7 +53,7 @@ class AIOUpdater {
 		 * This file is read to determine if a new update is available.
 		 */
 		const val GITHUB_UPDATE_INFO_URL =
-			"https://raw.githubusercontent.com/shibaFoss/AIO-Video-Downloader" +
+			"https://raw.githubusercontent.com/git2320/AIO-Video-Downloader" +
 					"/refs/heads/master/others/version_info.txt"
 	}
 
