@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!--
+		Service identifiers required by AndroidManifest.xml and the cloud
+		integrations. Replace these placeholders with your own project values
+		if you want Parse telemetry / Supabase account sync to work.
+	-->
+	<string name="text_back4app_server_url" translatable="false"></string>
+	<string name="text_back4app_app_id" translatable="false"></string>
+	<string name="text_back4app_client_key" translatable="false"></string>
+
+	<string name="text_supabase_client_key" translatable="false">https://placeholder.supabase.co</string>
+	<string name="text_supabase_client_anon_key" translatable="false">placeholder-anon-key</string>
+</resources>
