@@ -1,3 +1,66 @@
 # Changelog
 
 All notable changes to AIO Video Downloader are documented here.
+
+## v2025.12.31 - 2026-12-18
+
+- ci: add release publishing workflow with changelogs
+- build: raise Gradle heap for bundletool AAB packaging
+- ci: locate apksigner from the installed Android build-tools
+- fix: remove dangling relative layout reference in account screen
+- fix: expose backend init for startup call
+- fix: restore backend sources and add missing service config resources
+- ci: use preinstalled Android SDK and update action versions
+- ci: add Android build workflow and improve release signing config
+- Update latest version to 2026.09.18
+- Update published date to 2026.09.18
+- Update version info and APK URL
+- Update version_info.txt
+- Update version_info.txt
+- Update version info to 2026.05.28
+- Update README with new badge and alignment
+- Revise README for clarity and feature highlights
+- Update README.md
+- Update download link in README.md
+- Update version hash in version_info.txt
+- Update version and APK URL to 2026.02.06
+- Change download link to GitHub releases
+- Update version_info.txt
+- Update version_info.txt
+- chore: Update version information to 2026.02.02
+- chore: Update version information to 2026.01.27
+- chore(assets): update app icons, UI graphics, and resource files
+- feat(user): Add user account details activity
+- feat(account): Open user details activity for logged-in users
+- refactor: Use safe casts for `MotherActivity` reference
+- feat(account): Add `UserAccountDetailsActivity` to manifest
+- feat: Add user account profile screen UI
+- chore(UI): Refactor and clean up feedback activity layout
+- chore: Update KDoc for `AIOUserProfileManager`
+- refactor(supabase): Add null safety for auth listeners
+- refactor(settings): Update UI dynamically on auth state changes
+- feat(auth): Implement listener for authentication events
+- refactor: Optimize ViewPager performance
+- feat(auth): Add callbacks to login flow and refactor `SettingsOnClickLogic`
+- refactor(auth): Ensure user profile sync only on successful OTP verification
+- feat(auth): Implement real-time user profile sync with Supabase auth state
+- refactor(settings): Improve UI lifecycle management and state handling
+- refactor(db): Add `lastTimeUpdatedWithSupabase` to user profile
+- refactor: Replace custom CoroutineScope with lifecycleScope in BaseActivity
+- feat(auth): Add logout callback and improve documentation
+- refactor(auth): Add logout logic and sync throttling
+- refactor(auth): Add `lastTimeUpdatedWithSupabase` to user profile model
+- feat(core): Introduce application-level CoroutineScope
+- chore: Update app version name
+- style: Refactor `resetUserProfile` method
+- refactor(auth): Implement user profile reset and improve sync logic
+- refactor: Migrate FragmentsPageAdapter from ViewPager to ViewPager2
+- refactor(settings): Improve SettingsFragment lifecycle and add loading state
+- refactor(db): Extend AIOUserProfile model with Supabase fields
+- refactor(db): Extend AIOUserProfile model with Supabase fields
+- refactor(core): Sync user profile on resume and improve code style
+- feat: Add `AIOUserProfileManager` to sync local profile with Supabase
+- refactor(user): Enhance AIOUserProfile model with Supabase fields
+- feat: Implement YouTube video parsing and data management
+- feat: Implement server sync for user settings
+- feat: Add India-specific utilities and refactor user profile model
